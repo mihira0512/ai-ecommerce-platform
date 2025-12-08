@@ -1,0 +1,7 @@
+Django>=2.1,<4.0
+Pillow>=8.0
+djangorestframework>=3.11
+django-cors-headers>=3.7
+django-csp>=3.6
+django-redis>=4.12
+redis>=3.5

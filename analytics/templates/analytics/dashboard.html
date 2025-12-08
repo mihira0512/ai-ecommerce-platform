@@ -1,0 +1,90 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Analytics Dashboard - ShopEase{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6">Analytics Dashboard</h1>
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+      <h3 class="text-gray-600 dark:text-gray-400 text-sm font-semibold">Total Products</h3>
+      <p class="text-4xl font-bold mt-2">{{ total_products }}</p>
+    </div>
+    
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+      <h3 class="text-gray-600 dark:text-gray-400 text-sm font-semibold">Available Products</h3>
+      <p class="text-4xl font-bold mt-2">{{ available_products }}</p>
+    </div>
+    
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+      <h3 class="text-gray-600 dark:text-gray-400 text-sm font-semibold">Top Viewed</h3>
+      <p class="text-4xl font-bold mt-2">{{ top_products|length }}</p>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-4">Product Views Leaderboard</h2>
+    <canvas id="viewsChart" height="300"></canvas>
+  </div>
+
+  <div class="mt-6 bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-4">Top Products</h2>
+    <table class="w-full">
+      <thead class="border-b dark:border-gray-700">
+        <tr>
+          <th class="text-left py-2">Product</th>
+          <th class="text-right py-2">Views</th>
+          <th class="text-right py-2">Price</th>
+          <th class="text-right py-2">Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in top_products %}
+        <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
+          <td class="py-3">{{ product.name }}</td>
+          <td class="text-right">{{ product.views_count }}</td>
+          <td class="text-right">₹ {{ product.price }}</td>
+          <td class="text-right">{{ product.rating|floatformat:1 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+async function draw() {
+  const res = await fetch("{% url 'analytics:analytics_chart_data' %}");
+  const j = await res.json();
+  const labels = j.data.map(x => x.name.substring(0, 15));
+  const vals = j.data.map(x => x.views_count);
+  const ctx = document.getElementById('viewsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: { 
+      labels: labels, 
+      datasets: [{ 
+        label: 'Views', 
+        data: vals,
+        backgroundColor: 'rgba(99, 102, 241, 0.8)',
+        borderColor: 'rgba(99, 102, 241, 1)',
+        borderWidth: 1
+      }] 
+    },
+    options: { 
+      responsive: true, 
+      maintainAspectRatio: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+}
+draw();
+</script>
+{% endblock %}
