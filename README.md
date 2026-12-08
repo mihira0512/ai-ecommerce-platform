@@ -1,4 +1,4 @@
-# AI E-Commerce Platform (Django)
+# Shophigh: AI E-Commerce Platform (Django)
 
 A Django online store extended with:
 - **natural-language product search**
