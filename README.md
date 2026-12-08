@@ -35,6 +35,8 @@ python manage.py createsuperuser
 python manage.py runserver          # http://127.0.0.1:8000
 ```
 
+Set `DJANGO_SECRET_KEY` in your environment for anything beyond local testing; without it the app generates a random key on each start.
+
 The Vapi webhook needs a public URL; `start_ngrok.py` opens an ngrok tunnel for local testing. Older setup notes are in [`docs/`](docs/).
 
 ## Screenshots (storefront from the base template)

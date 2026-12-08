@@ -8,7 +8,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'sv#h32!k$i@3ic9@91%-)vavbp7hd+%#121k4m$_6jw8no^)so'
+# No key is committed: set DJANGO_SECRET_KEY in the environment. Without it a random key is
+# generated per run (fine for local development; sessions reset on restart).
+from django.core.management.utils import get_random_secret_key
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or get_random_secret_key()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
